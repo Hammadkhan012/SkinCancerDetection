@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.keras
+reports/*.txt
+reports/figures/*.png
+dataset/train/*
+dataset/val/*
+dataset/test/*
+!dataset/train/.gitkeep
+!dataset/val/.gitkeep
+!dataset/test/.gitkeep
