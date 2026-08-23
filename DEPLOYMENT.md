@@ -30,6 +30,7 @@ That error is expected for a normal Streamlit app. Do not deploy this project on
 2. Make sure these files are committed:
    - `app.py`
    - `requirements.txt`
+   - `runtime.txt`
    - `models/skin_cancer_model.keras`
    - `models/cancer_binary_model.keras` if available
    - `models/class_names.txt`
@@ -40,6 +41,8 @@ That error is expected for a normal Streamlit app. Do not deploy this project on
 ```text
 app.py
 ```
+
+`runtime.txt` pins the cloud environment to Python 3.12 because TensorFlow does not currently install on Python 3.14 in Streamlit Cloud.
 
 ## Alternative Option: Render
 
