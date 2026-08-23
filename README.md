@@ -1,6 +1,6 @@
-# Skin Cancer Detection Using Machine Learning
+# AI-Based Skin Lesion Classification and Cancer-Risk Screening System
 
-This is a major-project starter for skin lesion classification using transfer learning with MobileNetV2, TensorFlow, and a Streamlit web interface.
+This is a BTech CSE final-year major project for dermoscopic skin lesion classification using transfer learning, TensorFlow, and a Streamlit dashboard. The system predicts HAM10000 lesion classes and groups selected classes into a cancer-risk screening output.
 
 ## Features
 
@@ -8,8 +8,9 @@ This is a major-project starter for skin lesion classification using transfer le
 - Use transfer learning for better accuracy with less training time.
 - Save the trained model and class labels.
 - Predict from the command line.
-- Run a simple Streamlit web app for demonstrations.
+- Run a professional Streamlit dashboard for project demonstrations.
 - Generate training curves, classification report, and confusion matrix.
+- Show top-3 predictions, cancer-risk grouping, image quality checks, ABCDE awareness, and downloadable reports.
 
 ## Project Structure
 
@@ -59,6 +60,8 @@ akiec, bcc, bkl, df, mel, nv, vasc
 
 ## Setup
 
+Use Python 3.11 or Python 3.12 for TensorFlow compatibility. If `.venv` points to a Python version that was removed from the computer, recreate the virtual environment.
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -86,7 +89,36 @@ python predict.py path\to\image.jpg
 ## Run Web App
 
 ```powershell
-streamlit run app.py
+cd "C:\Users\mohdh\.vscode\SkinCancerDetection"
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+## Deploy Live
+
+Use Streamlit Community Cloud or Render for this project. Vercel is not recommended because this is a Streamlit app, not a Flask/FastAPI serverless app.
+
+Read:
+
+```text
+DEPLOYMENT.md
+```
+
+## Realistic Model Scope
+
+This project is trained for HAM10000-style dermoscopic lesion images. It can classify seven skin-lesion categories and group `akiec`, `bcc`, and `mel` as cancer-risk classes.
+
+It should not be presented as a guaranteed detector for every random skin image from the internet or every phone-camera image. For a major-project demo, use dermoscopic lesion images and present the system as educational screening support, not as a medical diagnosis.
+
+Recommended viva statement:
+
+```text
+This project uses transfer learning to classify dermoscopic skin lesion images into seven HAM10000 categories and provides cancer-risk screening support by grouping high-risk lesion classes. It is intended as an educational decision-support system, not a replacement for dermatologist diagnosis.
+```
+
+Read the full explanation in:
+
+```text
+MODEL_SCOPE_AND_ACCURACY_GUIDE.md
 ```
 
 ## Major Project Notes
@@ -120,6 +152,13 @@ Local training command:
 ```powershell
 cd "C:\Users\mohdh\.vscode\SkinCancerDetection"
 .\.venv\Scripts\python.exe train_binary_cancer.py --prepare --epochs 15
+```
+
+Stronger local training command:
+
+```powershell
+cd "C:\Users\mohdh\.vscode\SkinCancerDetection"
+.\.venv\Scripts\python.exe train_binary_cancer.py --prepare --epochs 20 --fine-tune-epochs 10 --batch-size 16
 ```
 
 For better training without using your CPU, use Google Colab and run:

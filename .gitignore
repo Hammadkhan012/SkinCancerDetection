@@ -2,8 +2,11 @@
 __pycache__/
 *.pyc
 models/*.keras
+!models/skin_cancer_model.keras
+!models/cancer_binary_model.keras
 reports/*.txt
 reports/figures/*.png
+dataset_binary/
 dataset/train/*
 dataset/val/*
 dataset/test/*
