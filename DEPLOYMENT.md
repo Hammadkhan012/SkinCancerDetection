@@ -36,13 +36,17 @@ That error is expected for a normal Streamlit app. Do not deploy this project on
    - `models/class_names.txt`
 3. Open Streamlit Community Cloud.
 4. Create a new app from your GitHub repository.
-5. Set main file path to:
+5. Open Advanced settings.
+6. Select Python 3.12.
+7. Set main file path to:
 
 ```text
 app.py
 ```
 
-`runtime.txt` pins the cloud environment to Python 3.12 because TensorFlow does not currently install on Python 3.14 in Streamlit Cloud.
+TensorFlow does not currently install on Python 3.14 in Streamlit Cloud. If the app was already created with Python 3.14, rebooting is not enough. Delete the app and redeploy it, then choose Python 3.12 in Advanced settings before clicking Deploy.
+
+`runtime.txt` is included for platforms that read it, but Streamlit Community Cloud Python version should be selected from the deployment UI.
 
 ## Alternative Option: Render
 
